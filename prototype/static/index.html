@@ -1,0 +1,257 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>AI Hedge Fund — Quantum Trading Intelligence</title>
+  <meta name="description" content="AI-powered hedge fund with multi-agent trading intelligence system">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/static/css/style.css">
+</head>
+<body>
+  <!-- Animated background -->
+  <canvas id="bg-canvas"></canvas>
+
+  <div id="app">
+    <!-- Sidebar -->
+    <aside id="sidebar">
+      <div class="logo">
+        <div class="logo-icon-wrap">
+          <svg class="logo-icon" viewBox="0 0 32 32" fill="none"><polygon points="16,2 30,28 2,28" stroke="url(#logoGrad)" stroke-width="2" fill="none"/><circle cx="16" cy="18" r="4" fill="url(#logoGrad)"/><defs><linearGradient id="logoGrad" x1="0" y1="0" x2="32" y2="32"><stop offset="0%" stop-color="#00d4ff"/><stop offset="100%" stop-color="#8b5cf6"/></linearGradient></defs></svg>
+        </div>
+        <div class="logo-text">
+          <span class="logo-title">QUANTUM</span>
+          <span class="logo-sub">HEDGE FUND AI</span>
+        </div>
+      </div>
+
+      <nav id="nav">
+        <a class="nav-item active" data-view="dashboard">
+          <span class="nav-icon"><svg viewBox="0 0 20 20" fill="currentColor"><path d="M3 4a1 1 0 011-1h12a1 1 0 011 1v2a1 1 0 01-1 1H4a1 1 0 01-1-1V4zm0 6a1 1 0 011-1h6a1 1 0 011 1v6a1 1 0 01-1 1H4a1 1 0 01-1-1v-6zm10 0a1 1 0 011-1h2a1 1 0 011 1v6a1 1 0 01-1 1h-2a1 1 0 01-1-1v-6z"/></svg></span>
+          <span class="nav-label">Dashboard</span>
+        </a>
+        <a class="nav-item" data-view="agents">
+          <span class="nav-icon"><svg viewBox="0 0 20 20" fill="currentColor"><path d="M13 6a3 3 0 11-6 0 3 3 0 016 0zm5 2a2 2 0 11-4 0 2 2 0 014 0zm-4 7a4 4 0 00-8 0v3h8v-3zM6 8a2 2 0 11-4 0 2 2 0 014 0zm10 10v-1a5.972 5.972 0 00-.75-2.906A3.005 3.005 0 0119 17v1h-3zM4.75 14.094A5.973 5.973 0 004 17v1H1v-1a3 3 0 013.75-2.906z"/></svg></span>
+          <span class="nav-label">Agents</span>
+          <span class="nav-badge">19</span>
+        </a>
+        <a class="nav-item" data-view="analysis">
+          <span class="nav-icon"><svg viewBox="0 0 20 20" fill="currentColor"><path fill-rule="evenodd" d="M3 3a1 1 0 000 2v8a2 2 0 002 2h2.586l-1.293 1.293a1 1 0 101.414 1.414L10 15.414l2.293 2.293a1 1 0 001.414-1.414L12.414 15H15a2 2 0 002-2V5a1 1 0 100-2H3zm11 4a1 1 0 10-2 0v4a1 1 0 102 0V7zm-3 1a1 1 0 10-2 0v3a1 1 0 102 0V8zM8 9a1 1 0 00-2 0v2a1 1 0 102 0V9z" clip-rule="evenodd"/></svg></span>
+          <span class="nav-label">Analysis</span>
+        </a>
+        <a class="nav-item" data-view="portfolio">
+          <span class="nav-icon"><svg viewBox="0 0 20 20" fill="currentColor"><path d="M4 4a2 2 0 00-2 2v1h16V6a2 2 0 00-2-2H4z"/><path fill-rule="evenodd" d="M18 9H2v5a2 2 0 002 2h12a2 2 0 002-2V9zM4 13a1 1 0 011-1h1a1 1 0 110 2H5a1 1 0 01-1-1zm5-1a1 1 0 100 2h1a1 1 0 100-2H9z" clip-rule="evenodd"/></svg></span>
+          <span class="nav-label">Portfolio</span>
+        </a>
+      </nav>
+
+      <div class="sidebar-footer">
+        <div class="system-status">
+          <span class="status-dot"></span>
+          <span class="status-text">System Online</span>
+        </div>
+        <div class="system-version">v1.0.0-prototype</div>
+      </div>
+    </aside>
+
+    <!-- Main -->
+    <main id="main">
+      <header id="header">
+        <div class="header-left">
+          <button id="sidebar-toggle" class="icon-btn" aria-label="Toggle sidebar">
+            <svg viewBox="0 0 20 20" fill="currentColor"><path fill-rule="evenodd" d="M3 5a1 1 0 011-1h12a1 1 0 110 2H4a1 1 0 01-1-1zm0 5a1 1 0 011-1h12a1 1 0 110 2H4a1 1 0 01-1-1zm0 5a1 1 0 011-1h6a1 1 0 110 2H4a1 1 0 01-1-1z" clip-rule="evenodd"/></svg>
+          </button>
+          <h1 id="page-title">Dashboard</h1>
+        </div>
+        <div class="header-right">
+          <div class="header-clock" id="clock"></div>
+          <div class="header-indicator">
+            <span class="pulse-dot green"></span>
+            <span>LIVE</span>
+          </div>
+        </div>
+      </header>
+
+      <div id="view-container">
+        <!-- ========== DASHBOARD ========== -->
+        <section id="dashboard-view" class="view active">
+          <div class="ticker-tape" id="ticker-tape"></div>
+
+          <div class="stats-row" id="stats-row">
+            <div class="stat-card"><div class="stat-icon cyan">💰</div><div class="stat-body"><div class="stat-label">Total AUM</div><div class="stat-value mono" id="stat-aum">$0</div></div></div>
+            <div class="stat-card"><div class="stat-icon purple">🤖</div><div class="stat-body"><div class="stat-label">Active Agents</div><div class="stat-value mono" id="stat-agents">0</div></div></div>
+            <div class="stat-card clickable" id="stat-winrate-card"><div class="stat-icon green">📈</div><div class="stat-body"><div class="stat-label">Win Rate</div><div class="stat-value mono" id="stat-winrate">0%</div></div></div>
+            <div class="stat-card clickable" id="stat-sharpe-card"><div class="stat-icon orange">⚡</div><div class="stat-body"><div class="stat-label">Sharpe Ratio</div><div class="stat-value mono" id="stat-sharpe">0</div></div></div>
+          </div>
+
+          <div class="section-header"><h2>Market Overview</h2><span class="section-badge">Real-time</span></div>
+          <div class="market-grid" id="market-grid"></div>
+
+          <div class="section-header"><h2>Agent Network</h2><span class="section-badge">19 Active</span></div>
+          <div class="agent-chips" id="agent-chips"></div>
+        </section>
+
+        <!-- ========== AGENTS ========== -->
+        <section id="agents-view" class="view">
+          <div class="view-toolbar">
+            <div class="filter-group" id="agent-filters">
+              <button class="filter-btn active" data-filter="all">All</button>
+              <button class="filter-btn" data-filter="guru">Guru Investors</button>
+              <button class="filter-btn" data-filter="quant">Quantitative</button>
+              <button class="filter-btn" data-filter="mgmt">Management</button>
+            </div>
+          </div>
+          <div class="agents-grid" id="agents-grid"></div>
+        </section>
+
+        <!-- ========== ANALYSIS ========== -->
+        <section id="analysis-view" class="view">
+          <div class="analysis-layout">
+            <div class="analysis-panel control-panel">
+              <h3 class="panel-title">Configure Analysis</h3>
+              <div class="form-group">
+                <label class="form-label">Stock Tickers</label>
+                <div class="tag-input-wrap" id="ticker-input-wrap">
+                  <div class="tags" id="ticker-tags"></div>
+                  <input type="text" id="ticker-input" class="tag-input" placeholder="Type ticker & press Enter…" autocomplete="off">
+                </div>
+                <div class="quick-picks">
+                  <button class="qp" data-t="AAPL">AAPL</button>
+                  <button class="qp" data-t="MSFT">MSFT</button>
+                  <button class="qp" data-t="NVDA">NVDA</button>
+                  <button class="qp" data-t="TSLA">TSLA</button>
+                  <button class="qp" data-t="GOOGL">GOOGL</button>
+                </div>
+              </div>
+              <div class="form-group">
+                <label class="form-label">Select Agents</label>
+                <div class="agent-toggles" id="agent-toggles"></div>
+              </div>
+              <div class="form-group data-source-row">
+                <label class="form-label" for="data-source">Data source</label>
+                <select id="data-source" class="form-select"></select>
+                <label class="form-label" id="data-source-key-label" for="data-source-key" style="margin-top:8px;display:none">FinancialDatasets API key (session only)</label>
+                <input id="data-source-key" class="form-select llm-key-input data-source-key-input" type="password" style="display:none" placeholder="Key for this run only" autocomplete="off" spellcheck="false" inputmode="text" data-1p-ignore="true" data-lpignore="true">
+                <p class="data-source-hint">Keys are used for this run only. They are not stored on the server or in the browser.</p>
+              </div>
+              <div class="form-group llm-select-row">
+                <label class="form-label" for="llm-provider">LLM provider</label>
+                <select id="llm-provider" class="form-select"></select>
+                <label class="form-label" for="llm-model" style="margin-top:8px">Model</label>
+                <select id="llm-model" class="form-select"></select>
+                <label class="form-label" for="llm-api-key" style="margin-top:8px">Provider API Key (session only)</label>
+                <input id="llm-api-key" class="form-select llm-key-input" type="password" placeholder="Enter key for this run only" autocomplete="off" spellcheck="false" inputmode="text" data-1p-ignore="true" data-lpignore="true">
+                <div id="llm-key-chip" class="llm-key-chip" title="API key status for selected provider">KEY: …</div>
+              </div>
+              <button id="run-btn" class="btn-primary" disabled>
+                <span class="btn-text">Run Analysis</span>
+                <span class="btn-loader"></span>
+              </button>
+            </div>
+
+            <div class="analysis-panel results-panel">
+              <div class="results-header">
+                <h3 class="panel-title">Results</h3>
+                <div class="progress-bar-wrap" id="progress-wrap" style="display:none"><div class="progress-bar" id="progress-bar"></div></div>
+              </div>
+              <div class="results-feed" id="results-feed">
+                <div class="empty-state" id="empty-state">
+                  <div class="empty-icon">🔬</div>
+                  <p>Configure tickers and run analysis to see AI agent signals</p>
+                </div>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- ========== PORTFOLIO ========== -->
+        <section id="portfolio-view" class="view">
+          <div class="portfolio-top-row">
+            <div class="stat-card wide"><div class="stat-icon cyan">💎</div><div class="stat-body"><div class="stat-label">Portfolio Value</div><div class="stat-value mono" id="pf-value">$0</div></div></div>
+            <div class="stat-card wide"><div class="stat-icon green">📊</div><div class="stat-body"><div class="stat-label">Day P&L</div><div class="stat-value mono green" id="pf-pnl">+$0</div></div></div>
+            <div class="stat-card wide" id="pf-cash-card"><div class="stat-icon purple">🏦</div><div class="stat-body"><div class="stat-label">Cash (USD)</div><div class="stat-value mono" id="pf-cash">$0</div></div></div>
+            <div class="stat-card wide"><div class="stat-icon orange">📈</div><div class="stat-body"><div class="stat-label">Total Return</div><div class="stat-value mono green" id="pf-return">0%</div></div></div>
+          </div>
+
+          <div class="portfolio-grid">
+            <div class="card holdings-card">
+              <h3 class="card-title">Holdings <button type="button" id="add-holding-btn" class="filter-btn" style="padding: 4px 10px; font-size: 11px;">+ Add Holding</button><button type="button" id="clear-holdings-btn" class="filter-btn" style="padding: 4px 10px; font-size: 11px; margin-left: 8px;">Clear All</button></h3>
+              <div class="table-wrap">
+                <table id="holdings-table">
+                  <thead><tr><th>Ticker</th><th>Shares</th><th>Currency</th><th>Avg Cost</th><th>Current</th><th>Value (USD)</th><th>P&amp;L (USD)</th><th>Weight</th></tr></thead>
+                  <tbody id="holdings-body"></tbody>
+                </table>
+              </div>
+            </div>
+            <div class="card metrics-card">
+              <h3 class="card-title">Risk Metrics</h3>
+              <div id="metric-edit-panel" class="metric-edit-panel" hidden></div>
+              <div class="metrics-list" id="metrics-list"></div>
+              <h3 class="card-title" style="margin-top:24px">Allocation</h3>
+              <canvas id="alloc-chart" width="220" height="220"></canvas>
+              <div class="alloc-legend" id="alloc-legend"></div>
+            </div>
+          </div>
+        </section>
+      </div>
+    </main>
+  </div>
+
+  <!-- Metric Detail Popup -->
+  <div class="metric-popup-overlay" id="metric-popup-overlay">
+    <div class="metric-popup" id="metric-popup">
+      <button class="metric-popup-close" id="metric-popup-close" aria-label="Close">&times;</button>
+      <div class="metric-popup-content" id="metric-popup-content"></div>
+    </div>
+  </div>
+
+  <!-- Add Holding Popup -->
+  <div class="metric-popup-overlay" id="add-holding-overlay">
+    <div class="metric-popup" id="add-holding-popup" style="max-width: 400px;">
+      <button class="metric-popup-close" id="add-holding-close" aria-label="Close">&times;</button>
+      <div class="popup-title">➕ Add/Update Holding</div>
+      <div class="popup-subtitle">Enter details below. Use negative shares to reduce or sell.</div>
+      
+      <form id="add-holding-form" style="display:flex; flex-direction:column; gap:16px;">
+        <div>
+          <label class="form-label" for="holding-ticker">Ticker Symbol</label>
+          <div style="position:relative;">
+            <input type="text" id="holding-ticker" autocomplete="off" class="tag-input" style="width:100%; border-bottom:1px solid var(--border-color); font-size: 16px;" required placeholder="e.g. TSLA">
+            <div id="live-price-indicator" style="position:absolute; right:10px; top:50%; transform:translateY(-50%); font-size:12px; font-family:var(--font-mono); color:var(--accent-green); display:none;"></div>
+            <div id="ticker-autocomplete" class="autocomplete-dropdown" style="display:none; position:absolute; top:100%; left:0; right:0; background:var(--bg-panel); border:1px solid var(--border-color); border-radius:4px; max-height:200px; overflow-y:auto; z-index:100; margin-top:4px; box-shadow: 0 4px 12px rgba(0,0,0,0.5);"></div>
+          </div>
+        </div>
+        <div>
+          <label class="form-label" for="holding-shares">Shares</label>
+          <input type="number" id="holding-shares" class="tag-input" style="width:100%; border-bottom:1px solid var(--border-color); font-size: 16px;" required placeholder="e.g. 100" step="any">
+        </div>
+        <div>
+          <label class="form-label" for="holding-avg-cost">Average Cost (local currency)</label>
+          <input type="number" id="holding-avg-cost" class="tag-input" style="width:100%; border-bottom:1px solid var(--border-color); font-size: 16px;" required placeholder="e.g. 150.50" step="any">
+        </div>
+        <div>
+          <label class="form-label" for="holding-currency">Currency</label>
+          <select id="holding-currency" class="tag-input" style="width:100%; border:1px solid var(--border-color); border-radius:6px; font-size:14px; padding:8px 10px;">
+            <option value="USD">USD</option>
+            <option value="NTD">NTD</option>
+            <option value="HKD">HKD</option>
+            <option value="JPY">JPY</option>
+            <option value="CNY">CNY</option>
+            <option value="EUR">EUR</option>
+            <option value="GBP">GBP</option>
+          </select>
+        </div>
+        <div>
+          <label class="form-label" for="holding-current-price">Current Price (market, optional override)</label>
+          <input type="number" id="holding-current-price" class="tag-input" style="width:100%; border-bottom:1px solid var(--border-color); font-size: 16px;" placeholder="auto-filled from quote or type manually" step="any">
+        </div>
+        <button type="submit" class="btn-primary" style="margin-top: 16px;">Add Position</button>
+      </form>
+    </div>
+  </div>
+
+  <script type="module" src="/static/js/app.js"></script>
+</body>
+</html>
